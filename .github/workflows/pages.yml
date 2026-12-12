@@ -51,3 +51,13 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+  keepalive:
+    # 저장소에 60일 동안 커밋이 없으면 GitHub 가 예약 실행을 끈다.
+    # 실행할 때마다 활성화 요청을 보내 그 시계를 처음으로 돌린다.
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
